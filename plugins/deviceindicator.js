@@ -73,7 +73,7 @@
       style.textContent = [
         '.' + BADGE_CLASS + ' { display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; margin-left:5px; border-radius:5px; color:var(--text-secondary,#b8bbc2); background:var(--background-modifier-hover,rgba(127,127,127,.16)); line-height:1; vertical-align:-2px; cursor:help; user-select:none; }',
         '.' + BADGE_CLASS + ' svg { display:block; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }'
-      ].join('\\n');
+      ].join('\n');
       (document.head || document.documentElement).appendChild(style);
     },
 
@@ -81,7 +81,7 @@
       const ownId = String(window.userid || '').toLowerCase();
       if (!ownId) return false;
       const avatar = message.querySelector('.msg-gutter img, img[src*="/avatars/"]');
-      const match = avatar?.getAttribute('src')?.match(/\\/avatars\\/([0-9a-f-]{8,})\\//i);
+      const match = avatar?.getAttribute('src')?.match(/\/avatars\/([0-9a-f-]{8,})\//i);
       return Boolean(match && match[1].toLowerCase() === ownId);
     },
 
