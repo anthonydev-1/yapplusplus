@@ -184,56 +184,6 @@ const aboutpanelid = 'yapplus-about-panel';
     customruns.delete(key);
     writecustom(readcustom().filter((entry) => entry.key !== key));
   }
-  function renderDeviceIndicatorSettings(body) {
-    const plugin = window.PluginHost?.all?.().find((item) => item.id === 'deviceindicator');
-    if (!plugin) {
-      body.textContent = 'Device Indicator is not currently loaded. Enable the plugin and reopen these settings.';
-      return;
-    }
-
-    const section = document.createElement('div');
-    section.className = 'yp-section';
-
-    const row = document.createElement('div');
-    row.className = 'yp-plugin-row';
-    const info = document.createElement('div');
-    const name = document.createElement('div');
-    name.className = 'yp-plugin-name';
-    name.textContent = 'Show device icon';
-    const description = document.createElement('div');
-    description.className = 'yp-plugin-desc';
-    description.textContent = 'Display your detected device icon beside your own messages.';
-    info.append(name, description);
-
-    const label = document.createElement('label');
-    label.className = 'yp-switch';
-    label.title = 'Show device icon';
-    const toggle = document.createElement('input');
-    toggle.type = 'checkbox';
-    toggle.checked = plugin.enabled !== false;
-    const slider = document.createElement('span');
-    slider.className = 'yp-slider';
-    label.append(toggle, slider);
-    row.append(info, label);
-    section.appendChild(row);
-
-    const note = document.createElement('p');
-    note.style.cssText = 'font-size:12px;color:#949ba4;margin:10px 0 0;';
-    note.textContent = "This is a local preview. It only labels your own messages on this device; it does not show other users' devices.";
-    section.appendChild(note);
-
-    toggle.addEventListener('change', () => plugin.setDisplayEnabled(toggle.checked));
-    body.appendChild(section);
-  }
-
-  const PLUGIN_SETTINGS = {
-    filenamedisguiser: { title: 'Filename Disguiser', render: renderFdSettings },
-    custombackground: { title: 'Custom Background', render: renderBgSettings },
-    customfont: { title: 'Custom Font', render: renderFontSettings },
-    yaplay: { title: 'Yaplay', render: renderYaplaySettings },
-    signature: { title: 'Signature', render: renderSignatureSettings },
-    deviceindicator: { title: 'Device Indicator', render: renderDeviceIndicatorSettings },
-  };
 
   function closePluginModal() {
     const overlay = document.getElementById('yapplus-plugin-modal');
