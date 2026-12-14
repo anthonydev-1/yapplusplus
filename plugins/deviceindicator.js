@@ -62,7 +62,7 @@
       if (!context||typeof context.addFetchTransformer!=='function') throw new Error('Device Indicator requires the Yap++ message transformer API.');
       this.active=true; context.addFetchTransformer(ID,addMarker); this.injectStyle();
       if (localStorage.getItem(CONSENT_KEY)!=='yes') {
-        const ok=window.confirm('Allow Device Indicator to send anonymous usage statistics?\n\nIt sends a random installation ID, device category (PC/mobile/tablet), and last-active time. It does not send your Yap++ username, messages, IP address, location or password. Choose Cancel to keep reporting off.');
+        const ok=window.confirm('Allow Device Indicator to send anonymous usage statistics?\n\nIt sends a random installation ID, device category (PC/mobile/tablet), and last-active time. It does not include your Yap++ username, message content, location or password in the telemetry fields. As with any network request, Supabase receives ordinary connection metadata. Choose Cancel to keep reporting off.');
         if (ok) localStorage.setItem(CONSENT_KEY,'yes');
       }
       if (localStorage.getItem(CONSENT_KEY)==='yes') {
