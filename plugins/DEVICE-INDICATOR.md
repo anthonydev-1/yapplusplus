@@ -1,17 +1,16 @@
 # Device Indicator custom plugin
 
-Paste the contents of `plugins/deviceindicator.js` into Yap++'s Custom Plugin editor and choose **Add plugin**.
-
-## Settings
-- Open Yap++ Settings and go to **Custom Plugins**.
-- Find **Device Indicator** and select its gear icon.
-- Use **Show device icon** to turn the message badge on or off. There is no floating on/off button.
+Paste `plugins/deviceindicator.js` into Yap++'s Custom Plugin editor and choose **Add plugin**.
 
 ## What it does
-- Detects whether the current client is a PC, mobile device, or tablet.
-- Adds a small device symbol beside the current user's own messages.
-- Re-scans after chat updates so the badge is less likely to disappear during message-list rerenders.
-- Saves the display preference locally.
+- Detects PC, mobile or tablet.
+- Adds a small device symbol beside messages carrying a Device Indicator marker.
+- With user permission, reports anonymous installation statistics to the Device Indicator dashboard.
+- Sends a heartbeat every five minutes while the plugin is active.
 
-## Important limitation
-This is a local preview. Other people cannot see your device type, and you cannot see theirs. Cross-user display needs a supported shared presence/device field from yapin or another authorized shared service. Do not add private API keys or service-role keys to a client plugin.
+## Telemetry and privacy
+The optional report contains only a random installation UUID stored locally, device category, and first/last-seen timestamps. It does not send Yap++ usernames, message contents, IP addresses, passwords or location. Counts are installations, not verified unique people.
+
+On first activation, choose **OK** to allow anonymous reporting or **Cancel** to keep reporting off. If you accepted and later want to stop reporting, disable the plugin; it will stop sending heartbeats. Inactive records are cleaned up after 30 days when a later heartbeat is received.
+
+The included Supabase key is a public publishable key. No service-role key is included.
