@@ -105,5 +105,5 @@
       });
     }
   };
-  window.pluginhost.register(plugin);
+  window.PluginHost.register(plugin);
 })();
