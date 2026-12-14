@@ -16,21 +16,21 @@
 
     // iPadOS may identify itself as a Mac while exposing touch input.
     const isIPad = /iPad/i.test(ua) || (platform === 'MacIntel' && touchPoints > 1);
-    if (isIPad) return { type: 'tablet', icon: '▤', label: 'Tablet' };
+    if (isIPad) return { type: 'tablet', label: 'Tablet', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5"/><circle cx="12" cy="18" r="0.8" fill="currentColor" stroke="none"/></svg>' };
 
     if (navigator.userAgentData?.mobile === true) {
-      return { type: 'mobile', icon: '▯', label: 'Mobile' };
+      return { type: 'mobile', label: 'Mobile', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="1.5" width="12" height="21" rx="3"/><circle cx="12" cy="18.5" r="0.8" fill="currentColor" stroke="none"/></svg>' };
     }
 
     if (/Android/i.test(ua) && !/Mobile/i.test(ua)) {
-      return { type: 'tablet', icon: '▤', label: 'Tablet' };
+      return { type: 'tablet', label: 'Tablet', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5"/><circle cx="12" cy="18" r="0.8" fill="currentColor" stroke="none"/></svg>' };
     }
 
     if (/iPhone|iPod|Android.*Mobile|Windows Phone|Mobile/i.test(ua)) {
       return { type: 'mobile', icon: '▯', label: 'Mobile' };
     }
 
-    return { type: 'desktop', icon: '▣', label: 'PC' };
+    return { type: 'desktop', label: 'PC', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="1.8"/><path d="M8 21h8M12 17v4"/></svg>' };
   }
 
   const device = detectDevice();
@@ -81,7 +81,7 @@
           line-height: 1;
           vertical-align: -2px;
           cursor: help;
-          user-select: none;
+          user-select: none;\n        }\n        .yp-device-indicator svg {\n          width: 17px;\n          height: 17px;\n          fill: none;\n          stroke: currentColor;\n          stroke-width: 2;\n          stroke-linecap: round;\n          stroke-linejoin: round;
         }
         .yp-device-indicator-control {
           position: fixed;
@@ -149,7 +149,7 @@
         if (existing) return;
         const badge = document.createElement('span');
         badge.className = BADGE_CLASS;
-        badge.textContent = device.icon;
+        badge.innerHTML = device.svg;
         badge.title = device.label + ' (detected on this device)';
         badge.setAttribute('aria-label', device.label);
         author.insertAdjacentElement('afterend', badge);
