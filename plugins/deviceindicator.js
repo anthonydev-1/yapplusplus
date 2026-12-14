@@ -35,9 +35,11 @@
     name: 'Device Indicator',
     description: 'Shows a PC, mobile, or tablet icon on your own messages. Configure it in plugin settings.',
     observer: null,
-    enabled: true,
+    enabled: localStorage.getItem(STORAGE_KEY) !== '0',
+    active: false,
 
     start(context) {
+      this.active = true;
       this.enabled = localStorage.getItem(STORAGE_KEY) !== '0';
       this.injectStyle();
       this.observer = new MutationObserver(() => this.paint());
@@ -50,6 +52,7 @@
     },
 
     stop() {
+      this.active = false;
       this.observer?.disconnect();
       this.observer = null;
       document.getElementById(STYLE_ID)?.remove();
@@ -86,7 +89,7 @@
     },
 
     paint() {
-      if (!document.body) return;
+      if (!this.active || !document.body) return;
       document.querySelectorAll('.msg[data-message-id]').forEach((message) => {
         const author = message.querySelector('.msg-head .msg-author');
         const existing = message.querySelector(':scope .' + BADGE_CLASS);
