@@ -1,17 +1,22 @@
-# Device Indicator custom plugin
+# Device Indicator
 
-Paste the contents of `plugins/deviceindicator.js` into Yap++'s Custom Plugin editor and choose **Add plugin**.
-
-## Settings
-- Open Yap++ Settings and go to **Custom Plugins**.
-- Find **Device Indicator** and select its gear icon.
-- Use **Show device icon** to turn the message badge on or off. There is no floating on/off button.
+Enable **Device Indicator** in Yap++'s plugin list. There is no separate device-icon toggle.
 
 ## What it does
-- Detects whether the current client is a PC, mobile device, or tablet.
-- Adds a small device symbol beside the current user's own messages.
-- Re-scans after chat updates so the badge is less likely to disappear during message-list rerenders.
-- Saves the display preference locally.
 
-## Important limitation
-This is a local preview. Other people cannot see your device type, and you cannot see theirs. Cross-user display needs a supported shared presence/device field from yapin or another authorized shared service. Do not add private API keys or service-role keys to a client plugin.
+- Detects the current client category: PC, mobile, or tablet.
+- Adds a small device icon beside messages sent by Yap++ users who have this plugin enabled.
+- Works in channels and servers wherever those messages are visible.
+- Re-scans message updates so badges survive normal chat-list rerenders.
+
+## How device sharing works
+
+When enabled, the plugin adds a short, invisible marker containing only the device category to messages you send. Other users running this plugin read that marker and display the matching icon. The marker is stored as part of the message content; users without this plugin may not see the icon.
+
+The plugin does not use a database, Supabase credentials, device IDs, fingerprints, location, or an external tracking service. It does not collect hardware details.
+
+## Limitations
+
+- An icon appears only after that user sends a message while the plugin is enabled.
+- It cannot identify silent members or show a reliable device icon for every person in a member list without a shared presence feature from yapin.
+- Messages sent before the plugin was enabled do not contain a device marker.
