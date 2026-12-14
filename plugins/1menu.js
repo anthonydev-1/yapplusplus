@@ -1005,6 +1005,18 @@ const aboutpanelid = 'yapplus-about-panel';
         const actions = document.createElement('div');
         actions.className = 'yp-row-actions';
 
+        if (plugins.length === 1 && PLUGIN_SETTINGS[plugins[0].id]) {
+          const gear = document.createElement('button');
+          gear.className = 'yp-gear-btn';
+          gear.innerHTML = SVGS.gear;
+          gear.title = 'Plugin settings';
+          gear.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openPluginSettings(plugins[0]);
+          });
+          actions.appendChild(gear);
+        }
+
         if (plugins.length) {
           const label = document.createElement('label');
           label.className = 'yp-switch';
